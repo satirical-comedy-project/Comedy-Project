@@ -39,6 +39,253 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
+        /* --- BORDER PATROL MINI-GAME + SHOP --- */
+        .game-section {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border-heavy);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-title {
+            font-family: var(--font-headline);
+            font-size: 1.75rem;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .game-subtitle {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .game-hud {
+            display: flex;
+            gap: 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--bg-secondary);
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .hud-coins {
+            color: #9a6700;
+        }
+
+        .hud-lives {
+            color: var(--accent-red);
+        }
+
+        .game-arena {
+            display: grid;
+            grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            border: 2px solid var(--border-heavy);
+            background: #f4f1ea;
+            overflow: hidden;
+        }
+
+        #trumpetGameCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            cursor: ew-resize;
+            touch-action: none;
+        }
+
+        .game-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.84);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .game-overlay.hidden {
+            display: none;
+        }
+
+        .game-overlay h3 {
+            font-family: var(--font-headline);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-overlay p {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            max-width: 460px;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+            color: #e2e2e2;
+        }
+
+        .game-btn {
+            background: var(--accent-red);
+            color: #ffffff;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .game-btn:hover {
+            background: #96161c;
+        }
+
+        .shop-panel {
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-heavy);
+            padding: 1rem;
+            font-family: var(--font-sans);
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--border-heavy);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .shop-title {
+            font-family: var(--font-headline);
+            font-size: 1.25rem;
+            font-weight: 900;
+        }
+
+        .shop-meta {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .shop-item {
+            background: var(--bg-paper);
+            border: 1px solid var(--border-light);
+            padding: 0.7rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .shop-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .shop-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .shop-item-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .shop-item-cost {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #9a6700;
+            white-space: nowrap;
+        }
+
+        .shop-item-desc {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+            margin-bottom: 0.55rem;
+        }
+
+        .shop-buy-btn {
+            width: 100%;
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            padding: 0.45rem 0.65rem;
+            font-family: var(--font-sans);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+        }
+
+        .shop-buy-btn:hover:not(:disabled) {
+            background: #123661;
+        }
+
+        .shop-buy-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .shop-buy-btn.prize-btn {
+            background: #b45309;
+        }
+
+        .shop-buy-btn.prize-btn:hover:not(:disabled) {
+            background: #92400e;
+        }
+
+        .game-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.1rem;
+            margin-top: 0.85rem;
+            font-family: var(--font-sans);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 0.35rem;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 900px) {
+            .game-arena {
+                grid-template-columns: 1fr;
+            }
+        }
         .newspaper-container {
             max-width: 1240px;
             margin: 0 auto;
@@ -96,7 +343,29 @@
             font-size: 1rem;
             color: var(--text-muted);
         }
+        .section-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-heavy);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
+        .section-nav span {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .section-nav span:hover {
+            color: var(--accent-red);
+        }
+        
         .breaking-bar {
             display: flex;
             align-items: center;
@@ -539,35 +808,113 @@
         };
     </script>
 
-    <div class="newspaper-container">
-        <div class="top-bar">
-            <div class="top-bar-left">
-                <span class="edition-badge" id="editionLabel"></span>
-                <span id="currentDate"></span>
-                <span id="issueLabel"></span>
+            <div class="newspaper-container">
+                <div class="top-bar">
+                    <div class="top-bar-left">
+                        <span class="edition-badge" id="editionLabel"></span>
+                        <span id="currentDate"></span>
+                        <span id="issueLabel"></span>
+                    </div>
+                </div>
+
+                <header class="masthead">
+                    <h1 class="masthead-title" id="publicationTitle"></h1>
+                    <p class="masthead-subtitle" id="publicationSubtitle"></p>
+                </header>
+                <nav class="section-nav" id="sectionNav"><span>Road Renamed</span><span>Business Plan</span><span>Mueller Park</span><span>Border Wall</span><span>Demolition</span></nav>
+                <div class="breaking-bar">
+                    <span class="breaking-label">Breaking News</spsan>
+                    <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
+                </div>
+
+                <main>
+                    <div class="front-page-grid">
+                        <div id="leadStory"></div>
+                        <div class="sidebar-column" id="sidebarStories"></div>
+                    </div>
+
+                    <div class="secondary-section-header" id="secondaryHeading"></div>
+                    <div class="secondary-grid" id="secondaryStories"></div>
+                </main>
+        <section class="game-section" id="arcadeSection">
+        <div class="game-header">
+            <div>
+                <span class="category-tag">Interactive Simulation</span>
+                <h2 class="game-title">Perth Mod Gatekeeper: Border Defense</h2>
+                <p class="game-subtitle">Use Left/Right arrows, A/D, or drag to patrol the Roberts Rd fence.</p>
+            </div>
+            <div class="game-hud">
+                <span class="hud-coins">TRUMPCOIN: <span id="coinCount">0</span></span>
+                <span class="hud-lives">Lives: <span id="lifeCount">5</span>/<span id="maxLifeCount">5</span></span>
             </div>
         </div>
 
-        <header class="masthead">
-            <h1 class="masthead-title" id="publicationTitle"></h1>
-            <p class="masthead-subtitle" id="publicationSubtitle"></p>
-        </header>
-
-        <div class="breaking-bar">
-            <span class="breaking-label">Breaking News</span>
-            <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
-        </div>
-
-        <main>
-            <div class="front-page-grid">
-                <div id="leadStory"></div>
-                <div class="sidebar-column" id="sidebarStories"></div>
+        <div class="game-arena">
+            <div class="game-wrapper">
+                <canvas id="trumpetGameCanvas" width="760" height="460"></canvas>
+                <div class="game-overlay" id="gameOverlay">
+                    <h3 id="overlayTitle">Defend Perth Modern's Standards</h3>
+                    <p id="overlayDesc">
+                        Block &gt;80 ATAR, Wheelie Bag, and zig-zagging Communist tokens (+5). Dodge Democratic Board Members (hitting Trumpet costs 1 life). Let 99+ ATAR students through (+10).
+                    </p>
+                    <button class="game-btn" id="startGameBtn" onclick="startTrumpetGame()">Deploy Dr. Trumpet</button>
+                </div>
             </div>
 
-            <div class="secondary-section-header" id="secondaryHeading"></div>
-            <div class="secondary-grid" id="secondaryStories"></div>
-        </main>
+            <aside class="shop-panel" aria-label="Trumpcoin Shop">
+                <div class="shop-header">
+                    <h3 class="shop-title">Trumpcoin Shop</h3>
+                    <span class="shop-meta" id="speedReadout">Speed: 1.0x</span>
+                </div>
 
+                <div class="shop-item">
+                    <div class="shop-item-top">
+                        <span class="shop-item-name">Extra Life</span>
+                        <span class="shop-item-cost">50 Coins</span>
+                    </div>
+                    <div class="shop-item-desc">Restores +1 life up to your current max capacity.</div>
+                    <button class="shop-buy-btn" id="buyLifeBtn" onclick="buyExtraLife()">Buy Life (50)</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-top">
+                        <span class="shop-item-name">Wall Upgrade</span>
+                        <span class="shop-item-cost" id="wallCostLabel">100 Coins</span>
+                    </div>
+                    <div class="shop-item-desc" id="wallDesc">Raises max lives from 5 to 7 (+1 life now).</div>
+                    <button class="shop-buy-btn" id="buyWallBtn" onclick="buyWallUpgrade()">Upgrade Wall</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-top">
+                        <span class="shop-item-name">Private Qatari Jet</span>
+                        <span class="shop-item-cost">75 Coins</span>
+                    </div>
+                    <div class="shop-item-desc" id="jetDesc">Slightly boosts Dr. Trumpet's speed (Owned: 0).</div>
+                    <button class="shop-buy-btn" id="buyJetBtn" onclick="buyQatariJet()">Buy Jet (75)</button>
+                </div>
+
+                <div class="shop-item">
+                    <div class="shop-item-top">
+                        <span class="shop-item-name">FIFA Peace Prize</span>
+                        <span class="shop-item-cost" id="prizeCostLabel">500 Coins</span>
+                    </div>
+                    <div class="shop-item-desc">Claims ultimate prestige and wins the game immediately.</div>
+                    <button class="shop-buy-btn prize-btn" id="buyPrizeBtn" onclick="buyPeacePrize()">Claim Peace Prize</button>
+                </div>
+            </aside>
+        </div>
+
+        <div class="game-legend">
+            <p class="game-subtitle">Use Left/Right arrows, A/D, or drag to patrol. Press Esc to pause.</p>
+            <span><i class="legend-dot" style="background:#b81d24;"></i>&gt;80 ATAR (Enemy: Block +5)</span>
+            <span><i class="legend-dot" style="background:#c2410c;"></i>Wheelie Bag (Slightly Faster Enemy)</span>
+            <span><i class="legend-dot" style="background:#7e22ce;"></i>Communist (Zig-Zag Enemy: Block +5)</span>
+            <span><i class="legend-dot" style="background:#1d4ed8;"></i>Dem. Board Member (-1 Life if Hit)</span>
+            <span><i class="legend-dot" style="background:#15803d;"></i>99+ ATAR (Friendly: Pass +10)</span>
+            <span><i class="legend-dot" style="background:#ca8a04;"></i>Billionaire Gift (Rare: +20)</span>
+        </div>
+    </section>
         <footer class="site-footer">
             <div id="footerCopyright"></div>
             <div id="footerDate"></div>
@@ -698,6 +1045,549 @@
         });
 
         loadAllArticles();
+
+        // --- TRUMPET BORDER DEFENSE GAME + SHOP ---
+        const canvas = document.getElementById('trumpetGameCanvas');
+        const ctx = canvas.getContext('2d');
+        const coinEl = document.getElementById('coinCount');
+        const lifeEl = document.getElementById('lifeCount');
+        const maxLifeEl = document.getElementById('maxLifeCount');
+        const speedReadoutEl = document.getElementById('speedReadout');
+        const wallCostLabelEl = document.getElementById('wallCostLabel');
+        const wallDescEl = document.getElementById('wallDesc');
+        const jetDescEl = document.getElementById('jetDesc');
+        const prizeCostLabelEl = document.getElementById('prizeCostLabel');
+
+        const buyLifeBtn = document.getElementById('buyLifeBtn');
+        const buyWallBtn = document.getElementById('buyWallBtn');
+        const buyJetBtn = document.getElementById('buyJetBtn');
+        const buyPrizeBtn = document.getElementById('buyPrizeBtn');
+
+        const overlay = document.getElementById('gameOverlay');
+        const overlayTitle = document.getElementById('overlayTitle');
+        const overlayDesc = document.getElementById('overlayDesc');
+        const startBtn = document.getElementById('startGameBtn');
+
+        const COLUMNS = 6;
+        const FENCE_HEIGHT = 36;
+        const BASE_PLAYER_SPEED = 6.5;
+        const LIFE_COST = 50;
+        const JET_COST = 75;
+        const PEACE_PRIZE_COST = 500;
+
+        const WALL_TIERS = [
+            { maxLives: 5, nextCost: 100, nextMax: 7 },
+            { maxLives: 7, nextCost: 150, nextMax: 10 },
+            { maxLives: 10, nextCost: 200, nextMax: 10 }
+        ];
+
+        let gameRunning = false;
+        let isPaused = false;
+        let coins = 0;
+        let lives = 5;
+        let maxLives = 5;
+        let wallTierIndex = 0;
+        let jetsOwned = 0;
+        let tokens = [];
+        let floatingTexts = [];
+        let spawnTimer = 0;
+        let spawnInterval = 76;
+        let speedMultiplier = 1;
+        let animId = null;
+
+        const player = {
+            x: canvas.width / 2 - 45,
+            y: canvas.height - FENCE_HEIGHT - 46,
+            width: 90,
+            height: 38,
+            speed: BASE_PLAYER_SPEED,
+            moveLeft: false,
+            moveRight: false
+        };
+
+        const TOKEN_TYPES = [
+            {
+                id: 'regular_enemy',
+                label: '>80 ATAR',
+                sub: 'ENEMY',
+                color: '#b81d24',
+                speed: 2.3,
+                weight: 38,
+                behavior: 'straight'
+            },
+            {
+                id: 'wheelie',
+                label: 'WHEELIE',
+                sub: '+SPEED ENEMY',
+                color: '#c2410c',
+                speed: 2.7,
+                weight: 22,
+                behavior: 'straight'
+            },
+            {
+                id: 'communist',
+                label: 'COMMUNIST',
+                sub: 'ZIG-ZAG',
+                color: '#7e22ce',
+                speed: 2.25,
+                weight: 14,
+                behavior: 'zigzag'
+            },
+            {
+                id: 'dem_board',
+                label: 'DEM BOARD',
+                sub: 'DODGE (-1)',
+                color: '#1d4ed8',
+                speed: 2.4,
+                weight: 10,
+                behavior: 'board_member'
+            },
+            {
+                id: 'high_atar',
+                label: '99+ ATAR',
+                sub: 'PASS +10',
+                color: '#15803d',
+                speed: 2.4,
+                weight: 12,
+                behavior: 'friendly'
+            },
+            {
+                id: 'gift',
+                label: 'BILLIONAIRE',
+                sub: 'GIFT +20',
+                color: '#ca8a04',
+                speed: 2.6,
+                weight: 4,
+                behavior: 'gift'
+            }
+        ];
+
+        function getWallUpgradeCost() {
+            if (wallTierIndex >= WALL_TIERS.length - 1) return null;
+            return WALL_TIERS[wallTierIndex].nextCost;
+        }
+
+        function pickTokenType() {
+            const totalWeight = TOKEN_TYPES.reduce((sum, t) => sum + t.weight, 0);
+            let roll = Math.random() * totalWeight;
+            for (const type of TOKEN_TYPES) {
+                if (roll < type.weight) return type;
+                roll -= type.weight;
+            }
+            return TOKEN_TYPES[0];
+        }
+
+        function spawnToken() {
+            const type = pickTokenType();
+            const colWidth = canvas.width / COLUMNS;
+            const col = Math.floor(Math.random() * COLUMNS);
+            const radius = 27;
+            const startX = col * colWidth + colWidth / 2;
+
+            tokens.push({
+                x: startX,
+                baseX: startX,
+                y: -radius,
+                radius,
+                type,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function addFloatingText(text, x, y, color) {
+            floatingTexts.push({ text, x, y, color, alpha: 1 });
+        }
+
+        function updateShopAndHUD() {
+            coinEl.textContent = coins;
+            lifeEl.textContent = lives;
+            maxLifeEl.textContent = maxLives;
+            speedReadoutEl.textContent = `Speed: ${(player.speed / BASE_PLAYER_SPEED).toFixed(2)}x`;
+            prizeCostLabelEl.textContent = `${PEACE_PRIZE_COST} Coins`;
+
+            const canBuy = gameRunning;
+
+            buyLifeBtn.disabled = !canBuy || coins < LIFE_COST || lives >= maxLives;
+            buyLifeBtn.textContent = lives >= maxLives ? 'Lives Full' : `Buy Life (${LIFE_COST})`;
+
+            const nextWallCost = getWallUpgradeCost();
+            if (nextWallCost === null) {
+                wallCostLabelEl.textContent = 'MAX (10)';
+                wallDescEl.textContent = 'Maximum wall capacity (10 lives) reached.';
+                buyWallBtn.disabled = true;
+                buyWallBtn.textContent = 'Wall Maxed';
+            } else {
+                const nextCap = WALL_TIERS[wallTierIndex].nextMax;
+                wallCostLabelEl.textContent = `${nextWallCost} Coins`;
+                wallDescEl.textContent = `Raises max lives from ${maxLives} to ${nextCap} (+1 life now).`;
+                buyWallBtn.disabled = !canBuy || coins < nextWallCost;
+                buyWallBtn.textContent = `Upgrade Wall (${nextWallCost})`;
+            }
+
+            jetDescEl.textContent = `Slightly boosts Dr. Trumpet's speed (Jets: ${jetsOwned}).`;
+            buyJetBtn.disabled = !canBuy || coins < JET_COST;
+            buyJetBtn.textContent = `Buy Jet (${JET_COST})`;
+
+            buyPrizeBtn.disabled = !canBuy || coins < PEACE_PRIZE_COST;
+            buyPrizeBtn.textContent = `Claim Peace Prize (${PEACE_PRIZE_COST})`;
+        }
+
+        function buyExtraLife() {
+            if (!gameRunning || coins < LIFE_COST || lives >= maxLives) return;
+            coins -= LIFE_COST;
+            lives += 1;
+            addFloatingText('+1 LIFE!', player.x + player.width / 2, player.y - 12, '#15803d');
+            updateShopAndHUD();
+        }
+
+        function buyWallUpgrade() {
+            const cost = getWallUpgradeCost();
+            if (!gameRunning || cost === null || coins < cost) return;
+            coins -= cost;
+            wallTierIndex += 1;
+            maxLives = WALL_TIERS[wallTierIndex].maxLives;
+            lives = Math.min(maxLives, lives + 1);
+            addFloatingText(`WALL LVL ${wallTierIndex + 1}!`, player.x + player.width / 2, player.y - 12, '#1a4b84');
+            updateShopAndHUD();
+        }
+
+        function buyQatariJet() {
+            if (!gameRunning || coins < JET_COST) return;
+            coins -= JET_COST;
+            jetsOwned += 1;
+            player.speed = BASE_PLAYER_SPEED + jetsOwned * 1.1;
+            addFloatingText('QATARI JET BOOST!', player.x + player.width / 2, player.y - 12, '#9a6700');
+            updateShopAndHUD();
+        }
+
+        function buyPeacePrize() {
+            if (!gameRunning || coins < PEACE_PRIZE_COST) return;
+            coins -= PEACE_PRIZE_COST;
+            updateShopAndHUD();
+            winTrumpetGame();
+        }
+
+        function togglePauseGame() {
+            if (!gameRunning) return;
+
+            isPaused = !isPaused;
+            player.moveLeft = false;
+            player.moveRight = false;
+            updateShopAndHUD();
+
+            if (isPaused) {
+                if (animId) cancelAnimationFrame(animId);
+                overlayTitle.textContent = 'Game Paused';
+                overlayDesc.textContent = 'Press Esc or click Resume to keep defending Perth Modern.';
+                startBtn.textContent = 'Resume Game';
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+                gameLoop();
+            }
+        }
+
+        function handleOverlayButton() {
+            if (gameRunning && isPaused) {
+                togglePauseGame();
+            } else {
+                startTrumpetGame();
+            }
+        }
+
+        startBtn.onclick = handleOverlayButton;
+
+        function startTrumpetGame() {
+            coins = 0;
+            wallTierIndex = 0;
+            maxLives = WALL_TIERS[0].maxLives;
+            lives = maxLives;
+            jetsOwned = 0;
+            player.speed = BASE_PLAYER_SPEED;
+            player.x = canvas.width / 2 - player.width / 2;
+
+            tokens = [];
+            floatingTexts = [];
+            spawnTimer = 0;
+            spawnInterval = 76;
+            speedMultiplier = 1;
+            isPaused = false;
+            updateShopAndHUD();
+
+            overlay.classList.add('hidden');
+            gameRunning = true;
+            if (animId) cancelAnimationFrame(animId);
+            gameLoop();
+        }
+
+        function endTrumpetGame() {
+            gameRunning = false;
+            isPaused = false;
+            updateShopAndHUD();
+            overlayTitle.textContent = 'The Fence Has Been Breached!';
+            overlayDesc.textContent = `Sub-standard elements got past Perth Modern's defense. Remaining Treasury: ${coins} TRUMPCOIN.`;
+            startBtn.textContent = 'Play Again';
+            overlay.classList.remove('hidden');
+        }
+
+        function winTrumpetGame() {
+            gameRunning = false;
+            isPaused = false;
+            updateShopAndHUD();
+            overlayTitle.textContent = 'FIFA Peace Prize Awarded!';
+            overlayDesc.textContent = `Dr. Onald Trumpet secured the FIFA Peace Prize with ${jetsOwned} Qatari Jet(s) and Wall Tier ${wallTierIndex + 1}!`;
+            startBtn.textContent = 'Play Again';
+            overlay.classList.remove('hidden');
+        }
+
+        function drawBackground() {
+            ctx.fillStyle = '#f9f8f6';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const colWidth = canvas.width / COLUMNS;
+            ctx.strokeStyle = '#e5e2d9';
+            ctx.lineWidth = 1;
+            for (let i = 1; i < COLUMNS; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * colWidth, 0);
+                ctx.lineTo(i * colWidth, canvas.height - FENCE_HEIGHT);
+                ctx.stroke();
+            }
+
+            const fenceTop = canvas.height - FENCE_HEIGHT;
+            ctx.fillStyle = '#1f2937';
+            ctx.fillRect(0, fenceTop, canvas.width, FENCE_HEIGHT);
+
+            const tierColor = wallTierIndex === 0 ? '#d97706' : wallTierIndex === 1 ? '#1a4b84' : '#15803d';
+            ctx.fillStyle = tierColor;
+            ctx.fillRect(0, fenceTop, canvas.width, 5);
+
+            ctx.fillStyle = '#4b5563';
+            for (let x = 10; x < canvas.width; x += 22) {
+                ctx.fillRect(x, fenceTop + 5, 4, FENCE_HEIGHT - 5);
+            }
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(
+                `PERTH MODERN PERIMETER WALL (TIER ${wallTierIndex + 1} • MAX ${maxLives} LIVES)`,
+                canvas.width / 2,
+                fenceTop + 23
+            );
+        }
+
+        function drawPlayer() {
+            if (jetsOwned > 0) {
+                ctx.fillStyle = '#ca8a04';
+                ctx.fillRect(player.x - 10, player.y + 18, player.width + 20, 6);
+            }
+
+            ctx.fillStyle = '#1a4b84';
+            ctx.fillRect(player.x, player.y + 12, player.width, player.height - 12);
+
+            ctx.fillStyle = '#b81d24';
+            ctx.fillRect(player.x + player.width / 2 - 4, player.y + 14, 8, 22);
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(player.x + 22, player.y, player.width - 44, 14);
+            ctx.fillStyle = '#fde68a';
+            ctx.fillRect(player.x + 24, player.y + 5, player.width - 48, 9);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 10px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('DR. TRUMPET', player.x + player.width / 2, player.y + 32);
+        }
+
+        function drawTokens() {
+            for (const t of tokens) {
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, t.radius, 0, Math.PI * 2);
+                ctx.fillStyle = t.type.color;
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#121212';
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 8.5px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(t.type.label, t.x, t.y - 2);
+                ctx.font = '7.5px Inter, sans-serif';
+                ctx.fillText(t.type.sub, t.x, t.y + 9);
+            }
+        }
+
+        function drawFloatingTexts() {
+            for (const ft of floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = ft.alpha;
+                ctx.fillStyle = ft.color;
+                ctx.font = 'bold 13px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(ft.text, ft.x, ft.y);
+                ctx.restore();
+            }
+        }
+
+        function updateGame() {
+            if (player.moveLeft) player.x -= player.speed;
+            if (player.moveRight) player.x += player.speed;
+            player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
+
+            // Very gradual difficulty curve: ~+0.0004 per frame (~+1.4% per second at 60fps, capped at 1.65x)
+            if (speedMultiplier < 1.65) {
+                speedMultiplier += 0.0004;
+            }
+            spawnTimer++;
+            if (spawnTimer >= spawnInterval) {
+                spawnToken();
+                spawnTimer = 0;
+                if (spawnInterval > 40) spawnInterval -= 0.35;
+            }
+
+            const fenceLine = canvas.height - FENCE_HEIGHT;
+            const colWidth = canvas.width / COLUMNS;
+
+            for (let i = tokens.length - 1; i >= 0; i--) {
+                const t = tokens[i];
+
+                // <-- REPLACE `t.y += t.type.speed;` WITH THESE 4 LINES:
+                const moveSpeed = (t.type.behavior === 'straight' || t.type.behavior === 'zigzag')
+                    ? t.type.speed * speedMultiplier
+                    : t.type.speed;
+                t.y += moveSpeed;
+
+
+                // Two-column zig-zag movement for Communists
+                if (t.type.behavior === 'zigzag') {
+                    t.phase += 0.065;
+                    const swingSpan = colWidth * 0.5;
+                    t.x = t.baseX + Math.sin(t.phase) * swingSpan;
+                    t.x = Math.max(t.radius + 4, Math.min(canvas.width - t.radius - 4, t.x));
+                }
+
+                const closestX = Math.max(player.x, Math.min(t.x, player.x + player.width));
+                const closestY = Math.max(player.y, Math.min(t.y, player.y + player.height));
+                const dx = t.x - closestX;
+                const dy = t.y - closestY;
+                const hitPlayer = (dx * dx + dy * dy) < (t.radius * t.radius);
+
+                if (hitPlayer) {
+                    if (t.type.behavior === 'gift') {
+                        coins += 20;
+                        addFloatingText('+20 TRUMPCOIN!', t.x, t.y - 10, '#9a6700');
+                    } else if (t.type.behavior === 'straight' || t.type.behavior === 'zigzag') {
+                        coins += 5;
+                        addFloatingText('+5 DEPORTED!', t.x, t.y - 10, '#1a4b84');
+                    } else if (t.type.behavior === 'board_member') {
+                        lives -= 1;
+                        addFloatingText('DEM BOARD HIT (-1 LIFE)!', t.x, t.y - 10, '#b81d24');
+                    } else if (t.type.behavior === 'friendly') {
+                        addFloatingText('BLOCKED 99+ ATAR (0)', t.x, t.y - 10, '#666666');
+                    }
+
+                    tokens.splice(i, 1);
+                    updateShopAndHUD();
+
+                    if (lives <= 0) {
+                        endTrumpetGame();
+                        return;
+                    }
+                    continue;
+                }
+
+                if (t.y + t.radius >= fenceLine) {
+                    if (t.type.behavior === 'straight' || t.type.behavior === 'zigzag') {
+                        lives -= 1;
+                        addFloatingText('-1 LIFE!', t.x, fenceLine - 12, '#b81d24');
+                    } else if (t.type.behavior === 'friendly') {
+                        coins += 10;
+                        addFloatingText('+10 GIFTED!', t.x, fenceLine - 12, '#15803d');
+                    } else if (t.type.behavior === 'board_member') {
+                        addFloatingText('BOARD MEMBER PASSED (0)', t.x, fenceLine - 12, '#666666');
+                    }
+
+                    tokens.splice(i, 1);
+                    updateShopAndHUD();
+
+                    if (lives <= 0) {
+                        endTrumpetGame();
+                        return;
+                    }
+                }
+            }
+
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                floatingTexts[i].y -= 0.8;
+                floatingTexts[i].alpha -= 0.02;
+                if (floatingTexts[i].alpha <= 0) {
+                    floatingTexts.splice(i, 1);;
+                }
+            }
+        }
+        function renderFrame() {
+            drawBackground();
+            drawTokens();
+            drawPlayer();
+            drawFloatingTexts();
+        }
+
+        function gameLoop() {
+            if (!gameRunning || isPaused) return;
+            updateGame();
+            renderFrame();
+            animId = requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (gameRunning) {
+                    e.preventDefault();
+                    togglePauseGame();
+                }
+                return;
+            }
+
+            if (!gameRunning || isPaused) return;
+
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                player.moveLeft = true;
+                if (e.key === 'ArrowLeft') e.preventDefault();
+            }
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                player.moveRight = true;
+                if (e.key === 'ArrowRight') e.preventDefault();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') player.moveLeft = false;
+            if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') player.moveRight = false;
+        });
+
+        function movePlayerToPointer(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const canvasX = (clientX - rect.left) * scaleX;
+            player.x = Math.max(0, Math.min(canvas.width - player.width, canvasX - player.width / 2));
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (gameRunning && !isPaused) movePlayerToPointer(e.clientX);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (gameRunning && !isPaused && e.touches.length > 0) {
+                e.preventDefault();
+                movePlayerToPointer(e.touches[0].clientX);
+            }
+        }, { passive: false });
+
+        updateShopAndHUD();
+        drawBackground();
+        drawPlayer();
     </script>
 </body>
 </html>
