@@ -19,7 +19,6 @@
             --border-light: #dcd9d0;
             --accent-red: #b81d24;
             --accent-blue: #1a4b84;
-            --accent-gold: #b45309;
             --font-masthead: 'Playfair Display', Georgia, serif;
             --font-headline: 'Playfair Display', Georgia, serif;
             --font-body: 'Source Serif 4', Georgia, serif;
@@ -37,13 +36,14 @@
             color: var(--text-primary);
             font-family: var(--font-body);
             line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .newspaper-container {
             max-width: 1240px;
             margin: 0 auto;
             background-color: var(--bg-paper);
-            padding: 0 2rem 3rem 2rem;
+            padding: 0 2rem 1.5rem 2rem;
             border-left: 1px solid var(--border-light);
             border-right: 1px solid var(--border-light);
             min-height: 100vh;
@@ -53,8 +53,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 0.75rem;
             padding: 0.6rem 0;
             border-bottom: 1px solid var(--border-light);
             font-family: var(--font-sans);
@@ -68,48 +66,11 @@
             display: flex;
             gap: 1.2rem;
             align-items: center;
-            flex-wrap: wrap;
         }
 
         .edition-badge {
             font-weight: 700;
             color: var(--text-primary);
-        }
-
-        .page-tabs {
-            display: flex;
-            gap: 0.4rem;
-        }
-
-        .tab-btn {
-            background: var(--bg-secondary);
-            color: var(--text-primary);
-            border: 1px solid var(--border-heavy);
-            padding: 0.35rem 0.85rem;
-            font-family: var(--font-sans);
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            cursor: pointer;
-            transition: background-color 0.15s, color 0.15s;
-        }
-
-        .tab-btn:hover {
-            background: #e5e1d8;
-        }
-
-        .tab-btn.active {
-            background: var(--text-primary);
-            color: var(--bg-paper);
-        }
-
-        .tab-panel {
-            display: none;
-        }
-
-        .tab-panel.active {
-            display: block;
         }
 
         .masthead {
@@ -169,7 +130,8 @@
 
         .front-page-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            align-items: start;
             gap: 2.5rem;
             padding-bottom: 0;
             border-bottom: 2px solid var(--border-heavy);
@@ -177,7 +139,7 @@
 
         .lead-story {
             width: 100%;
-            height: 100%;
+            height: auto;
             padding-right: 2.5rem;
             padding-bottom: 0;
             border-right: 1px solid var(--border-light);
@@ -226,9 +188,7 @@
 
         .article-image {
             width: 100%;
-            height: 260px;
-            object-fit: cover;
-            border: 1px solid var(--border-light);
+            height: auto;
             margin-bottom: 1rem;
             display: block;
             background: var(--bg-secondary);
@@ -238,7 +198,6 @@
         }
 
         .lead-story .article-image {
-            height: 260px;
             margin-bottom: 0.5rem;
         }
 
@@ -257,6 +216,7 @@
         .sidebar-story:last-child {
             border-bottom: none;
             padding-bottom: 0;
+            padding-right: 0;
         }
 
         .sidebar-story:hover .headline {
@@ -275,10 +235,6 @@
         .sidebar-story .excerpt {
             font-size: 0.95rem;
             color: var(--text-secondary);
-        }
-
-        .sidebar-story .article-image {
-            height: 140px;
         }
 
         .secondary-section-header {
@@ -302,8 +258,19 @@
             padding-right: 1.5rem;
         }
 
-        .secondary-story:first-child {
+        .secondary-grid > .secondary-story:first-child {
             border-right: 1px solid var(--border-light);
+        }
+
+        .secondary-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .secondary-stack .secondary-story:not(:last-child) {
+            padding-bottom: 1.8rem;
+            border-bottom: 1px solid var(--border-light);
         }
 
         .secondary-story:hover .headline {
@@ -324,10 +291,6 @@
             color: var(--text-secondary);
         }
 
-        .secondary-story .article-image {
-            height: 180px;
-        }
-
         .read-link {
             display: inline-block;
             margin-top: 0.8rem;
@@ -337,178 +300,6 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: var(--accent-blue);
-        }
-
-        /* --- ENDLESS BORDER DEFENSE STYLES --- */
-        .arcade-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding: 1.5rem 0 1.2rem 0;
-            border-bottom: 2px solid var(--border-heavy);
-            margin-bottom: 1.5rem;
-        }
-
-        .arcade-title {
-            font-family: var(--font-headline);
-            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-            font-weight: 900;
-            line-height: 1.1;
-            margin-top: 0.25rem;
-        }
-
-        .arcade-subtitle {
-            font-size: 1rem;
-            color: var(--text-secondary);
-            margin-top: 0.35rem;
-        }
-
-        .trump-game-box {
-            max-width: 860px;
-            margin: 0 auto;
-            background: var(--bg-secondary);
-            border: 2px solid var(--border-heavy);
-            padding: 1.35rem;
-        }
-
-        .trump-hud {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 0.6rem;
-            margin-bottom: 0.85rem;
-            font-family: var(--font-sans);
-        }
-
-        .trump-stat {
-            background: var(--bg-paper);
-            border: 1px solid var(--border-heavy);
-            padding: 0.5rem 0.6rem;
-            text-align: center;
-        }
-
-        .trump-stat-label {
-            display: block;
-            font-size: 0.62rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            color: var(--text-muted);
-        }
-
-        .trump-stat-val {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .trump-stat-val.red { color: var(--accent-red); }
-        .trump-stat-val.blue { color: var(--accent-blue); }
-        .trump-stat-val.gold { color: var(--accent-gold); }
-
-        .trump-controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-bottom: 0.85rem;
-            font-family: var(--font-sans);
-        }
-
-        .build-action-btn {
-            background: var(--accent-red);
-            color: #ffffff;
-            border: 1.5px solid var(--border-heavy);
-            padding: 0.45rem 0.85rem;
-            font-family: var(--font-sans);
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            cursor: pointer;
-        }
-
-        .build-action-btn:hover:not(:disabled) {
-            background: var(--text-primary);
-        }
-
-        .build-action-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
-        .trump-canvas-wrap {
-            position: relative;
-            border: 2px solid var(--border-heavy);
-            background: #fdfcf9;
-            box-shadow: 4px 4px 0 var(--border-heavy);
-        }
-
-        #trumpCanvas {
-            display: block;
-            width: 100%;
-            height: 410px;
-            touch-action: none;
-        }
-
-        .trump-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(249, 248, 246, 0.94);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .trump-overlay.hidden {
-            display: none;
-        }
-
-        .trump-overlay-title {
-            font-family: var(--font-headline);
-            font-size: 1.85rem;
-            font-weight: 900;
-            margin-bottom: 0.45rem;
-        }
-
-        .trump-overlay-text {
-            font-size: 0.98rem;
-            color: var(--text-secondary);
-            max-width: 540px;
-            margin-bottom: 1.15rem;
-        }
-
-        .trump-start-btn {
-            background: var(--accent-red);
-            color: #ffffff;
-            border: 2px solid var(--border-heavy);
-            padding: 0.65rem 1.4rem;
-            font-family: var(--font-sans);
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            cursor: pointer;
-        }
-
-        .trump-start-btn:hover {
-            background: var(--text-primary);
-        }
-
-        .trump-help {
-            margin-top: 0.85rem;
-            font-family: var(--font-sans);
-            font-size: 0.71rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 0.5rem;
         }
 
         .article-modal {
@@ -567,9 +358,7 @@
 
         .modal-image {
             width: 100%;
-            max-height: 420px;
-            object-fit: cover;
-            border: 1px solid var(--border-light);
+            height: auto;
             margin: 1rem 0 1.5rem 0;
             background: var(--bg-secondary);
             display: block;
@@ -604,7 +393,7 @@
         }
 
         .site-footer {
-            margin-top: 3.5rem;
+            margin-top: 2rem;
             padding-top: 1.5rem;
             border-top: 3px double var(--border-heavy);
             display: flex;
@@ -628,11 +417,15 @@
                 border-bottom: 1px solid var(--border-light);
                 padding-bottom: 0;
             }
-            .lead-story .article-image {
-                height: 260px;
-                margin-bottom: 1rem;
+            .sidebar-story,
+            .sidebar-story:last-child {
+                padding: 1.8rem 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
             }
-
+            .sidebar-story:last-child {
+                border-bottom: none;
+            }
             .lead-story .excerpt {
                 margin-bottom: 1rem;
             }
@@ -640,16 +433,13 @@
             .secondary-grid {
                 grid-template-columns: 1fr;
             }
-            .secondary-story:first-child {
+            .secondary-grid > .secondary-story:first-child {
                 border-right: none;
                 border-bottom: 1px solid var(--border-light);
                 padding-bottom: 1.8rem;
             }
             .modal-paper {
                 padding: 2rem 1.5rem;
-            }
-            .trump-hud {
-                grid-template-columns: repeat(2, 1fr);
             }
         }
     </style>
@@ -660,8 +450,8 @@
             publication: {
                 title: "The Modern Times",
                 subtitle: "Your Source of Satirical News To Make Fun of Donald Trump",
-                edition: "1st and Only Edition",
-                date: "1/1/2027",
+                edition: "Edition 1",
+                date: "W CHAMMY",
                 issue: "",
                 footerCopyright: "Copyright 2027 Perth Modern Times",
                 footerDate: "Published on 1/1/2027"
@@ -671,7 +461,7 @@
                 article_1: {
                     category: "Infrastructure",
                     title: "Roberts Rd Renamed to Perth Modern St",
-                    byline: "Parody of Donald Trump Renaming Gulf of Mexico to Gulf of America",
+                    byline: "Parody of Trump Renaming Gulf of Mexico to Gulf of America",
                     image: "article_1.png",
                     excerpt: "Following an extensive 3 minute meeting with the council of The City of Subiaco, Dr. Trumpet has emerged confirming the renaming of Roberts Rd to Perth Modern St. ",
                     body: `<p>In a recent move by Perth Modern School, cartographers have been left scratching their heads in confusion. Following an extensive 3 minute meeting with the council of The City of Subiaco, Perth Modern Principal, Dr. Onald Trumpet, exits, the meeting hall, greeted by media.</p>
@@ -682,8 +472,8 @@
                 },
                 article_2: {
                     category: "Politics",
-                    title: "Perth Mod Kidnaps Bob Hawke Principal, Citing Business Plan Breach",
-                    byline: "Parody of DonaldTrump Kidnapping Venezuelan President",
+                    title: "Perth Mod Kidnaps Subiaco Primary Principal",
+                    byline: "Parody of Trump Kidnapping Venezuelan President",
                     image: "article_2.png",
                     excerpt: "In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School",
                     body: `<p>In a shocking escalation of rivalry, Perth Modern School have allegedly kidnapped the principal of Subiaco Primary School in an operation which was took place at 6 AM in the morning. Perth Modern claims the action was a "strategic intervention" necessitated by the Subiaco Primary principal's refusal to comply with Perth Modern's '2025-2029 Business Plan,' a document ensuring the thriving future and safety of the Perth Modern community, and the image of Perth Modern to the wider Perth region.</p>
@@ -700,8 +490,8 @@
                            <p>[[ERROR]] list too long</p>`
                 },
                 article_3: {
-                    category: "School Security",
-                    title: "Perth Mod Builds Wall To Keep Trespassers Out",
+                    category: "Conflict",
+                    title: "Perth Mod Builds Wall",
                     byline: "Parody of Trumps Wall On The USA-Mexico Border",
                     image: "article_4.png",
                     excerpt: "Perth Mod's councillor team decides to build a wall to keep out expelled students.",
@@ -714,8 +504,8 @@
                 },
                 article_4: {
                     category: "Politics",
-                    title: "Perth Modern Principal Drops 3 Ranks in WA's School Rankings",
-                    byline: "Parody of Donald Trumps Reaction to Covid-19",
+                    title: "Perth Modern Principal Reaction To Drop In Ranking",
+                    byline: "Parody of Trumps Reaction to Covid-19",
                     image: "article_3.png",
                     excerpt: "Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings",
                     body: `<p>Following last year's ATAR, Perth Modern school has dropped 3 rankings in the public and secondary school rankings, falling behind Willeton Senior High School and Bob Hawke College. </p>
@@ -725,23 +515,21 @@
                 },
                 article_5: {
                     category: "Infrastructure",
-                    title: "Perth Mod Blows Up Andrews Building, Claims No Asbestos Released",
+                    title: "Perth Mod Blows Up Andrews Building",
                     byline: "Parody of USA Blowing Up Iowa",
-                    image: "article_5.png",
                     excerpt: "Perth Mod's demolition team levels the Andrews building in Week 7 as questions swirl over missing GoFundMe funds and air safety.",
                     body: `<p>On the Monday of Week 7, the Perth Mod demolition department blew up the Andrews building. Principal Dr Onald Trumpet said that "The building was getting too old, very old and the wood was really creaky- really creaky," stating that there was no better alternative for the safety of students. The demolition was carried out under the authority of the Perth Modern Executive who refused to comment on the situation.</p>
                            <p>Analysts estimate that the demolition cost around $5 million AUD, although Perth Mod had raised $10 million AUD for the cause through a GoFundMe link, the rest of the money has not been found. In other news, Principal Dr Onald Trump has bought a new villa in Sydney. When prompted about the lack of classrooms at Perth Modern School due to the recent demolition at his new villa, Dr Onald Trump commented that "Theres no lack of classrooms, we've got it under control, under control." as he drank a margarita in his hot tub.</p>
                            <p>There were also concerns about asbestos being released by health experts. The executive board reported that a check by the Perth Modern Health Department had found that the surrounding air was completely safe although health auditors are still not allowed on the site. The incident came 3 days after Perth Modern had said that Bob Hawke was threatening to blow it up.</p>`
                 },
                 article_6: {
-                    category: "Enforcement",
+                    category: "Conflict",
                     title: "Perth Modern Enforces Officers to Crack Down on Wheelie Bags",
-                    byline: "Parody of Donald Trump Sending Military to LA",
-                    image: "article_6.png",
+                    byline: "Parody of Trump Sending Military to LA",
                     excerpt: "",
                     body: `<p>Principal Dr. Onald Trumpet today authorised the deployment of T.R.O.L.L.E.Y officers in the Parsons and Andrews building areas to catch any undocumented wheelie bag users. The move comes as no surprise to analysts, who have seen this pattern since Trumpet's inauguration as the school's Principal this year and even prior in his election campaign.</p>
                            <p>"The situation is really bad with those wheelies you know, it's really bad. We need to protect the school from invasion by illegal aliens like below-average students and wheelie bag users. They're taking up spots in classrooms, lots of spots, and excluding hard-working students." which was said by Principal Trumpet in his December principal debate last year.</p>
-                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object &amp; Luggage Law Enforcement agency and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
+                           <p>For context, upon inauguration, Trumpet immediately moved to rebrand the student-led Wellness Committee to the T.R.O.L.L.E.Y agency - the Towed Rolling Object & Luggage Law Enforcement AgencY and immediately authorised the agency to begin giving out detentions to wheelie bag students users, a group the Principal has labelled as 'woke' and 'illegal aliens', along with students who score below 75%.</p>
                            <p>@realOnaldTrumpet says:</p>
                            <p>"Our Nation’s T.R.O.L.L.E.Y Officers have shown incredible strength, determination, and courage as they facilitate a very important mission, the largest Mass Deportation Operation of Illegal Aliens in History. Every day, the Brave Men and Women of T.R.O.L.L.E.Y are subjected to violence, harassment, and even threats from Radical Board Members, but nothing will stop us from executing our mission and fulfilling our Mandate to the Modernian People. T.R.O.L.L.E.Y Officers are herewith ordered, by notice of this TRUTH, to do all in their power to achieve the very important goal of delivering the single largest Mass Deportation Program in History."</p>
                            <p>The decision to station T.R.O.L.L.E.Y officers at the entrances to Parsons and Andrews hubs has been met with criticism by Board members, who were not consulted before the decision was made, as it was enacted through a Principal Order.</p>
@@ -758,10 +546,6 @@
                 <span id="currentDate"></span>
                 <span id="issueLabel"></span>
             </div>
-            <nav class="page-tabs" aria-label="Section Navigation">
-                <button class="tab-btn active" id="tabFrontPage" onclick="switchTab('frontPage')">Front Page</button>
-                <button class="tab-btn" id="tabArcade" onclick="switchTab('arcade')">Arcade &amp; Funnies</button>
-            </nav>
         </div>
 
         <header class="masthead">
@@ -774,8 +558,7 @@
             <span class="breaking-text" id="tickerText">Roberts Rd Renamed to Perth Modern Street</span>
         </div>
 
-        <!-- TAB 1: MAIN NEWSPAPER -->
-        <main class="tab-panel active" id="panelFrontPage">
+        <main>
             <div class="front-page-grid">
                 <div id="leadStory"></div>
                 <div class="sidebar-column" id="sidebarStories"></div>
@@ -784,66 +567,6 @@
             <div class="secondary-section-header" id="secondaryHeading"></div>
             <div class="secondary-grid" id="secondaryStories"></div>
         </main>
-
-        <!-- TAB 2: ENDLESS BORDER DEFENSE -->
-        <section class="tab-panel" id="panelArcade" aria-label="Endless Border Defense">
-            <div class="arcade-header">
-                <div>
-                    <span class="category-tag">Satirical Mini-Game &bull; Endless Border Defense &bull; Slow-to-Steep Ramp</span>
-                    <h2 class="arcade-title">Trump’s Endless Border Wall Defense</h2>
-                    <p class="arcade-subtitle">Starts extra easy with very slow early scaling before ramping up into tough waves against 7 enemy types.</p>
-                </div>
-                <button class="tab-btn" onclick="switchTab('frontPage')">&larr; Back to Front Page</button>
-            </div>
-
-            <div class="trump-game-box">
-                <div class="trump-hud">
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Score</span>
-                        <span class="trump-stat-val blue" id="trumpScore">0</span>
-                    </div>
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Best Score</span>
-                        <span class="trump-stat-val" id="trumpBest">0</span>
-                    </div>
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Wall Bricks</span>
-                        <span class="trump-stat-val gold" id="trumpBricks">5</span>
-                    </div>
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Combo</span>
-                        <span class="trump-stat-val" id="trumpCombo">x1</span>
-                    </div>
-                    <div class="trump-stat">
-                        <span class="trump-stat-label">Border Lives (Max 3)</span>
-                        <span class="trump-stat-val red" id="trumpLives">3</span>
-                    </div>
-                </div>
-
-                <div class="trump-controls-bar">
-                    <span style="font-size: 0.78rem; color: var(--text-secondary);">
-                        <strong>Patrol Lane:</strong> ↑/↓ or W/S &bull; <strong>Jump:</strong> J &bull; <strong>Place Wall Behind You:</strong> B, Space, or Click Lane
-                    </span>
-                    <button class="build-action-btn" id="buildWallBtn">🧱 Wall Behind [B]</button>
-                </div>
-
-                <div class="trump-canvas-wrap">
-                    <canvas id="trumpCanvas" width="800" height="410"></canvas>
-                    <div class="trump-overlay" id="trumpOverlay">
-                        <h3 class="trump-overlay-title" id="trumpOverlayTitle">Rear-Wall Border Defense!</h3>
-                        <p class="trump-overlay-text" id="trumpOverlayText">
-                            <strong>99 ATAR</strong> heals <strong>+1 Life</strong> &bull; <strong>100 ATAR</strong> heals <strong>+1 Life &amp; gives +3 Bricks</strong>. Scales slowly at first, then ramps up hard against 7 enemy types.
-                        </p>
-                        <button class="trump-start-btn" id="trumpStartBtn">Start Border Defense</button>
-                    </div>
-                </div>
-
-                <div class="trump-help">
-                    <span><strong>99:</strong> +1 Life &bull; <strong>100:</strong> +1 Life &amp; +3 Bricks</span>
-                    <span>📉 Math &bull; 🧳 Bag &bull; 📋 Memo &bull; 💣 Bomb &bull; ⚖️ 2HP &bull; 🌀 Detour &bull; 📣 Rally</span>
-                </div>
-            </div>
-        </section>
 
         <footer class="site-footer">
             <div id="footerCopyright"></div>
@@ -863,15 +586,6 @@
     </div>
 
     <script>
-        function switchTab(tabName) {
-            const isArcade = tabName === 'arcade';
-            document.getElementById('tabFrontPage').classList.toggle('active', !isArcade);
-            document.getElementById('tabArcade').classList.toggle('active', isArcade);
-            document.getElementById('panelFrontPage').classList.toggle('active', !isArcade);
-            document.getElementById('panelArcade').classList.toggle('active', isArcade);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
         function loadAllArticles() {
             const publication = newsData.publication;
             document.getElementById('publicationTitle').textContent = publication.title;
@@ -888,6 +602,8 @@
             const leadStory = document.getElementById('leadStory');
             const sidebarStories = document.getElementById('sidebarStories');
             const secondaryStories = document.getElementById('secondaryStories');
+            const secondaryStack = document.createElement('div');
+            secondaryStack.className = 'secondary-stack';
 
             articles.forEach(([id, article], index) => {
                 if (!article.title) return;
@@ -895,8 +611,13 @@
                 const story = createArticleCard(id, article, index);
                 if (index === 0) leadStory.append(story);
                 else if (index < 3) sidebarStories.append(story);
-                else secondaryStories.append(story);
+                else if (index === 3) secondaryStories.append(story);
+                else secondaryStack.append(story);
             });
+
+            if (secondaryStack.childElementCount > 0) {
+                secondaryStories.append(secondaryStack);
+            }
 
             document.getElementById('tickerText').textContent = articles[0]?.[1].title || '';
         }
@@ -918,11 +639,6 @@
             byline.className = 'byline';
             byline.textContent = data.byline;
 
-            const image = document.createElement('img');
-            image.className = 'article-image';
-            image.src = data.image;
-            image.alt = data.title;
-
             const excerpt = document.createElement('p');
             excerpt.className = 'excerpt';
             excerpt.textContent = data.excerpt;
@@ -931,7 +647,15 @@
             readLink.className = 'read-link';
             readLink.innerHTML = 'Continue Reading&rarr;';
 
-            article.append(category, headline, byline, image, excerpt, readLink);
+            article.append(category, headline, byline);
+            if (data.image) {
+                const image = document.createElement('img');
+                image.className = 'article-image';
+                image.src = data.image;
+                image.alt = data.title;
+                article.append(image);
+            }
+            article.append(excerpt, readLink);
             return article;
         }
 
@@ -945,8 +669,14 @@
             document.getElementById('modalBody').innerHTML = data.body;
 
             const modalImg = document.getElementById('modalImage');
-            modalImg.src = data.image;
-            modalImg.alt = data.title;
+            modalImg.hidden = !data.image;
+            if (data.image) {
+                modalImg.src = data.image;
+                modalImg.alt = data.title;
+            } else {
+                modalImg.removeAttribute('src');
+                modalImg.alt = '';
+            }
 
             document.getElementById('articleModal').classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -968,574 +698,6 @@
         });
 
         loadAllArticles();
-
-        /* =========================================================
-           ENDLESS BORDER WALL DEFENSE (EASY START -> SLOW EARLY RAMP -> HARD PEAK)
-           ========================================================= */
-        (function initRearWallBorderDefense() {
-            const canvas = document.getElementById('trumpCanvas');
-            const ctx = canvas.getContext('2d');
-            const overlay = document.getElementById('trumpOverlay');
-            const overlayTitle = document.getElementById('trumpOverlayTitle');
-            const overlayText = document.getElementById('trumpOverlayText');
-            const startBtn = document.getElementById('trumpStartBtn');
-            const buildBtn = document.getElementById('buildWallBtn');
-
-            const scoreEl = document.getElementById('trumpScore');
-            const bestEl = document.getElementById('trumpBest');
-            const bricksEl = document.getElementById('trumpBricks');
-            const comboEl = document.getElementById('trumpCombo');
-            const livesEl = document.getElementById('trumpLives');
-
-            const LANES = 4;
-            const LANE_H = 74;
-            const TOP_OFFSET = 56;
-            const BORDER_X = 52;
-            const MAX_LIVES = 3;
-
-            let playing = false;
-            let score = 0;
-            let bestScore = 0;
-            let bricks = 5;
-            let combo = 1;
-            let lives = MAX_LIVES;
-            let elapsedTicks = 0;
-
-            const player = {
-                lane: 1,
-                x: 170,
-                y: 0,
-                jumpZ: 0,
-                vJump: 0,
-                r: 22
-            };
-
-            let walls = [];
-            let items = [];
-            let floats = [];
-            let spawnTick = 0;
-            const keys = {};
-
-            function laneCenterY(lane) {
-                return TOP_OFFSET + lane * LANE_H + LANE_H / 2;
-            }
-
-            function addFloat(txt, x, y, color) {
-                floats.push({ txt, x, y, color, alpha: 1 });
-            }
-
-            // Very slow early scaling, rising into the hard late-game difficulty
-            function difficultyProgress() {
-                const timeNorm = elapsedTicks / 5400; // ~90s at 60fps for 1.0
-                const scoreNorm = score / 2400;
-                const raw = Math.min(1.65, timeNorm * 0.65 + scoreNorm * 0.85);
-                // Convex curve: stays low at first, then accelerates toward peak intensity
-                return Math.pow(raw, 1.9);
-            }
-
-            function currentSpeedScale() {
-                const p = difficultyProgress();
-                // Starts around 0.58x (way easier) and climbs up to ~3.25x at high progress
-                return 0.58 + Math.pow(p, 1.25) * 1.15;
-            }
-
-            function currentSpawnInterval() {
-                const p = difficultyProgress();
-                // Starts relaxed at 105 ticks and tightens down to 20 ticks
-                return Math.max(20, Math.round(105 - Math.min(85, Math.pow(p, 1.15) * 34)));
-            }
-
-            function updateHUD() {
-                if (score > bestScore) bestScore = score;
-                scoreEl.textContent = score;
-                bestEl.textContent = bestScore;
-                bricksEl.textContent = bricks;
-                comboEl.textContent = `x${combo}`;
-                livesEl.textContent = lives;
-                buildBtn.disabled = !playing || bricks <= 0;
-            }
-
-            function claimAtarToken(kind, x, y) {
-                lives = Math.min(MAX_LIVES, lives + 1);
-                if (kind === 'atar100') {
-                    bricks = Math.min(9, bricks + 3);
-                    score += 40 * combo;
-                    combo = Math.min(6, combo + 1);
-                    addFloat('100 ATAR! +1❤️ +3🧱', x, y - 22, '#1a4b84');
-                } else {
-                    score += 30 * combo;
-                    combo = Math.min(6, combo + 1);
-                    addFloat('99 ATAR! +1❤️', x, y - 22, '#1a4b84');
-                }
-            }
-
-            function isAtarKind(kind) {
-                return kind === 'atar99' || kind === 'atar100';
-            }
-
-            function resetGame() {
-                score = 0;
-                bricks = 5;
-                combo = 1;
-                lives = MAX_LIVES;
-                elapsedTicks = 0;
-
-                player.lane = 1;
-                player.x = 170;
-                player.y = laneCenterY(player.lane);
-                player.jumpZ = 0;
-                player.vJump = 0;
-
-                walls = [];
-                items = [];
-                floats = [];
-                spawnTick = 0;
-                updateHUD();
-            }
-
-            function endGame(msg) {
-                playing = false;
-                buildBtn.disabled = true;
-                overlayTitle.textContent = 'Border Wall Breached!';
-                overlayText.textContent = `${msg} Final Score: ${score} (Best: ${bestScore}).`;
-                startBtn.textContent = 'Defend Again';
-                overlay.classList.remove('hidden');
-            }
-
-            function jumpPlayer() {
-                if (!playing) return;
-                if (player.jumpZ === 0) {
-                    player.vJump = 9.5;
-                }
-            }
-
-            function placeWallBehind(targetLane) {
-                if (!playing || bricks <= 0) return;
-
-                const existingInLane = walls.filter(w => w.lane === targetLane).length;
-                const wx = Math.max(BORDER_X + 10, player.x - 46 - existingInLane * 28);
-                const wy = laneCenterY(targetLane) - 22;
-
-                const overlaps = walls.some(w => w.lane === targetLane && Math.abs(w.x - wx) < 26);
-                if (overlaps) return;
-
-                bricks -= 1;
-                walls.push({
-                    lane: targetLane,
-                    x: wx,
-                    y: wy,
-                    w: 24,
-                    h: 44
-                });
-                addFloat('REAR WALL!', wx + 12, wy - 8, '#b81d24');
-                updateHUD();
-            }
-
-            buildBtn.addEventListener('click', () => placeWallBehind(player.lane));
-
-            function rallyNearby(sourceLane, sourceX) {
-                let boosted = 0;
-                items.forEach(other => {
-                    if (!isAtarKind(other.kind) && Math.abs(other.lane - sourceLane) <= 1 && Math.abs(other.x - sourceX) < 280) {
-                        other.speed = Math.min(12.5, other.speed * 1.25);
-                        boosted++;
-                    }
-                });
-                if (boosted > 0) {
-                    addFloat('RALLY SPEED UP!', sourceX, laneCenterY(sourceLane) - 22, '#b45309');
-                }
-            }
-
-            function spawnItem() {
-                const lane = Math.floor(Math.random() * LANES);
-                const p = difficultyProgress();
-                const baseSpeed = (3.4 + Math.random() * 0.7) * currentSpeedScale();
-                const roll = Math.random();
-
-                // Early game has higher ATAR support and mostly basic threats; tough enemies grow with p
-                const atarTotal = Math.max(0.08, 0.19 - p * 0.035);
-                const atar100Share = 0.45;
-                const heavyWeight = Math.min(0.64, 0.12 + p * 0.22);
-
-                let kind = 'math';
-                let label = '📉';
-                let speed = baseSpeed;
-                let hp = 1;
-                let pts = 20;
-                let swerved = false;
-
-                if (roll < atarTotal) {
-                    if (roll < atarTotal * atar100Share) {
-                        kind = 'atar100';
-                        label = '100';
-                        pts = 40;
-                    } else {
-                        kind = 'atar99';
-                        label = '99';
-                        pts = 30;
-                    }
-                } else {
-                    const enemyRoll = (roll - atarTotal) / (1 - atarTotal);
-                    const lightCutoff = 1 - heavyWeight;
-
-                    if (enemyRoll < lightCutoff) {
-                        const sub = enemyRoll / lightCutoff;
-                        if (sub < 0.44) {
-                            kind = 'math';
-                            label = '📉';
-                            pts = 20;
-                        } else if (sub < 0.82) {
-                            kind = 'bag';
-                            label = '🧳';
-                            pts = 20;
-                        } else {
-                            kind = 'memo';
-                            label = '📋';
-                            speed = baseSpeed * 1.28;
-                            pts = 25;
-                        }
-                    } else {
-                        const hSub = (enemyRoll - lightCutoff) / heavyWeight;
-                        if (hSub < 0.28) {
-                            kind = 'bomb';
-                            label = '💣';
-                            speed = baseSpeed * 0.96;
-                            pts = 35;
-                        } else if (hSub < 0.56) {
-                            kind = 'lobbyist';
-                            label = '⚖️';
-                            speed = baseSpeed * 0.9;
-                            hp = 2;
-                            pts = 40;
-                        } else if (hSub < 0.80) {
-                            kind = 'detour';
-                            label = '🌀';
-                            speed = baseSpeed * 1.06;
-                            pts = 30;
-                        } else {
-                            kind = 'megaphone';
-                            label = '📣';
-                            speed = baseSpeed * 1.02;
-                            pts = 30;
-                        }
-                    }
-                }
-
-                items.push({
-                    lane,
-                    x: canvas.width + 28,
-                    y: laneCenterY(lane),
-                    r: 18,
-                    kind,
-                    label,
-                    speed,
-                    hp,
-                    pts,
-                    swerved
-                });
-            }
-
-            function drawTrump(x, y, z) {
-                const py = y - z;
-
-                ctx.fillStyle = 'rgba(18, 18, 18, 0.16)';
-                ctx.beginPath();
-                ctx.ellipse(x, y + 14, 18, 6, 0, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#1a4b84';
-                ctx.fillRect(x - 12, py - 2, 24, 18);
-                ctx.strokeStyle = '#121212';
-                ctx.lineWidth = 1.5;
-                ctx.strokeRect(x - 12, py - 2, 24, 18);
-
-                ctx.fillStyle = '#b81d24';
-                ctx.fillRect(x - 2, py - 1, 4, 14);
-
-                ctx.fillStyle = '#f6c59f';
-                ctx.beginPath();
-                ctx.arc(x, py - 12, 11, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#eab308';
-                ctx.beginPath();
-                ctx.moveTo(x - 12, py - 16);
-                ctx.quadraticCurveTo(x + 2, py - 29, x + 15, py - 17);
-                ctx.quadraticCurveTo(x + 4, py - 21, x - 12, py - 16);
-                ctx.fill();
-                ctx.stroke();
-            }
-
-            function draw() {
-                ctx.fillStyle = '#fdfcf9';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                ctx.fillStyle = '#f2f0ec';
-                ctx.fillRect(0, 0, canvas.width, TOP_OFFSET);
-                ctx.strokeStyle = '#121212';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(0, TOP_OFFSET);
-                ctx.lineTo(canvas.width, TOP_OFFSET);
-                ctx.stroke();
-
-                ctx.fillStyle = '#121212';
-                ctx.font = '700 12px "Inter", sans-serif';
-                ctx.textAlign = 'left';
-                ctx.fillText(`REAR-WALL BORDER DEFENSE — SPEED ${currentSpeedScale().toFixed(2)}x`, 16, 33);
-
-                ctx.fillStyle = 'rgba(26, 75, 132, 0.06)';
-                ctx.fillRect(0, TOP_OFFSET, BORDER_X, canvas.height - TOP_OFFSET);
-
-                ctx.strokeStyle = '#b81d24';
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.moveTo(BORDER_X, TOP_OFFSET);
-                ctx.lineTo(BORDER_X, canvas.height);
-                ctx.stroke();
-
-                for (let l = 0; l < LANES; l++) {
-                    const ly = TOP_OFFSET + l * LANE_H;
-                    ctx.fillStyle = l % 2 === 0 ? 'rgba(255,255,255,0.65)' : 'rgba(250,248,244,0.65)';
-                    ctx.fillRect(BORDER_X, ly, canvas.width - BORDER_X, LANE_H);
-
-                    ctx.strokeStyle = '#e5e1d8';
-                    ctx.lineWidth = 1;
-                    ctx.setLineDash([8, 8]);
-                    ctx.beginPath();
-                    ctx.moveTo(0, ly + LANE_H);
-                    ctx.lineTo(canvas.width, ly + LANE_H);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                }
-
-                walls.forEach(w => {
-                    ctx.fillStyle = '#b81d24';
-                    ctx.fillRect(w.x, w.y, w.w, w.h);
-                    ctx.strokeStyle = '#121212';
-                    ctx.lineWidth = 2;
-                    ctx.strokeRect(w.x, w.y, w.w, w.h);
-
-                    ctx.beginPath();
-                    ctx.moveTo(w.x, w.y + w.h / 2);
-                    ctx.lineTo(w.x + w.w, w.y + w.h / 2);
-                    ctx.stroke();
-                });
-
-                items.forEach(it => {
-                    const isAtar = isAtarKind(it.kind);
-                    ctx.fillStyle = isAtar ? '#eff6ff' : it.kind === 'lobbyist' ? '#fef3c7' : '#fff1f2';
-                    ctx.strokeStyle = isAtar ? '#1a4b84' : '#121212';
-                    ctx.lineWidth = isAtar || it.kind === 'lobbyist' || it.kind === 'bomb' ? 2.2 : 1.5;
-                    ctx.beginPath();
-                    ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
-
-                    if (isAtar) {
-                        ctx.fillStyle = '#1a4b84';
-                        ctx.font = '700 12px "Inter", sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(it.label, it.x, it.y + 0.5);
-                    } else {
-                        ctx.font = '18px sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(it.label, it.x, it.y + 1);
-                    }
-
-                    if (it.kind === 'lobbyist' && it.hp > 1) {
-                        ctx.fillStyle = '#121212';
-                        ctx.font = '700 9px "Inter", sans-serif';
-                        ctx.fillText('2', it.x + 12, it.y - 11);
-                    }
-                });
-
-                drawTrump(player.x, player.y, player.jumpZ);
-
-                floats.forEach(f => {
-                    ctx.globalAlpha = f.alpha;
-                    ctx.fillStyle = f.color;
-                    ctx.font = '700 12px "Inter", sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(f.txt, f.x, f.y);
-                    ctx.globalAlpha = 1;
-                });
-            }
-
-            function step() {
-                if (!playing) return;
-                elapsedTicks++;
-
-                const targetY = laneCenterY(player.lane);
-                player.y += (targetY - player.y) * 0.28;
-
-                if (player.jumpZ > 0 || player.vJump > 0) {
-                    player.jumpZ += player.vJump;
-                    player.vJump -= 0.65;
-                    if (player.jumpZ <= 0) {
-                        player.jumpZ = 0;
-                        player.vJump = 0;
-                    }
-                }
-
-                const interval = currentSpawnInterval();
-                spawnTick++;
-                if (spawnTick >= interval) {
-                    spawnTick = 0;
-                    spawnItem();
-                }
-
-                for (let i = items.length - 1; i >= 0; i--) {
-                    const it = items[i];
-                    it.x -= it.speed;
-
-                    if (it.kind === 'detour' && !it.swerved && it.x <= 460) {
-                        it.swerved = true;
-                        const dir = Math.random() < 0.5 ? -1 : 1;
-                        const nextLane = Math.max(0, Math.min(LANES - 1, it.lane + dir));
-                        if (nextLane !== it.lane) {
-                            it.lane = nextLane;
-                            it.y = laneCenterY(nextLane);
-                            addFloat('DETOUR!', it.x, it.y - 18, '#1a4b84');
-                        }
-                    }
-
-                    const dist = Math.hypot(it.x - player.x, it.y - player.y);
-                    if (it.lane === player.lane && dist < it.r + player.r - 4 && player.jumpZ < 16) {
-                        items.splice(i, 1);
-                        if (isAtarKind(it.kind)) {
-                            claimAtarToken(it.kind, player.x, player.y);
-                        } else {
-                            if (it.kind === 'megaphone') {
-                                rallyNearby(it.lane, it.x);
-                            }
-                            lives -= 1;
-                            combo = 1;
-                            addFloat('HIT TRUMP! -1 LIFE', player.x, player.y - 28, '#b81d24');
-                        }
-                        updateHUD();
-
-                        if (lives <= 0) {
-                            draw();
-                            endGame('All border lives were lost.');
-                            return;
-                        }
-                        continue;
-                    }
-
-                    let removed = false;
-                    for (let wIdx = walls.length - 1; wIdx >= 0; wIdx--) {
-                        const w = walls[wIdx];
-                        if (w.lane === it.lane && Math.abs(it.x - (w.x + w.w / 2)) < it.r + w.w / 2) {
-                            walls.splice(wIdx, 1);
-
-                            if (isAtarKind(it.kind)) {
-                                claimAtarToken(it.kind, it.x, it.y);
-                                items.splice(i, 1);
-                                removed = true;
-                            } else {
-                                it.hp -= 1;
-                                if (it.hp > 0) {
-                                    addFloat('REAR SHIELD! 1 HP LEFT', it.x, it.y - 18, '#b45309');
-                                } else {
-                                    if (it.kind === 'megaphone') {
-                                        rallyNearby(it.lane, it.x);
-                                    }
-                                    score += it.pts * combo;
-                                    bricks = Math.min(9, bricks + 1);
-                                    combo = Math.min(6, combo + 1);
-                                    addFloat(`REAR WALL STOP +${it.pts * combo}`, it.x, it.y - 16, '#15803d');
-                                    items.splice(i, 1);
-                                    removed = true;
-                                }
-                            }
-                            updateHUD();
-                            break;
-                        }
-                    }
-                    if (removed) continue;
-
-                    if (it.x - it.r <= BORDER_X) {
-                        items.splice(i, 1);
-                        if (isAtarKind(it.kind)) {
-                            claimAtarToken(it.kind, BORDER_X + 36, it.y);
-                            updateHUD();
-                        } else {
-                            if (it.kind === 'megaphone') {
-                                rallyNearby(it.lane, BORDER_X + 10);
-                            }
-                            lives -= 1;
-                            combo = 1;
-                            addFloat('BORDER BREACH! -1 LIFE', BORDER_X + 45, it.y - 14, '#b81d24');
-                            updateHUD();
-
-                            if (lives <= 0) {
-                                draw();
-                                endGame('Enemies broke past the border line.');
-                                return;
-                            }
-                        }
-                    }
-                }
-
-                for (let i = floats.length - 1; i >= 0; i--) {
-                    floats[i].y -= 1;
-                    floats[i].alpha -= 0.025;
-                    if (floats[i].alpha <= 0) floats.splice(i, 1);
-                }
-
-                draw();
-                requestAnimationFrame(step);
-            }
-
-            window.addEventListener('keydown', e => {
-                if (!playing || !document.getElementById('panelArcade').classList.contains('active')) return;
-                if (keys[e.code]) return;
-                keys[e.code] = true;
-
-                if (e.code === 'ArrowUp' || e.code === 'KeyW') {
-                    e.preventDefault();
-                    player.lane = Math.max(0, player.lane - 1);
-                } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
-                    e.preventDefault();
-                    player.lane = Math.min(LANES - 1, player.lane + 1);
-                } else if (e.code === 'KeyJ') {
-                    e.preventDefault();
-                    jumpPlayer();
-                } else if (e.code === 'KeyB' || e.code === 'Space') {
-                    e.preventDefault();
-                    placeWallBehind(player.lane);
-                }
-            });
-
-            window.addEventListener('keyup', e => {
-                delete keys[e.code];
-            });
-
-            canvas.addEventListener('click', e => {
-                if (!playing) return;
-                const rect = canvas.getBoundingClientRect();
-                const clickY = (e.clientY - rect.top) * (canvas.height / rect.height);
-                const clickedLane = Math.floor((clickY - TOP_OFFSET) / LANE_H);
-                if (clickedLane >= 0 && clickedLane < LANES) {
-                    player.lane = clickedLane;
-                    placeWallBehind(clickedLane);
-                }
-            });
-
-            startBtn.addEventListener('click', () => {
-                resetGame();
-                overlay.classList.add('hidden');
-                playing = true;
-                requestAnimationFrame(step);
-            });
-
-            resetGame();
-            draw();
-        })();
     </script>
 </body>
 </html>
